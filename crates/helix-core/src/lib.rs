@@ -20,14 +20,18 @@ pub struct MCPRequest {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MCPResponse {
     pub result: Option<serde_json::Value>,
-    pub error: Option<MCPError>,
+    pub error: Option<String>,
 }
 
-pub struct MCPServer {
+pub trait MCPServer {
+    async fn handle_request(&self, request: MCPRequest) -> Result<MCPResponse, MCPError>;
+}
+
+pub struct MCPServerImpl {
     // Server implementation
 }
 
-impl MCPServer {
+impl MCPServerImpl {
     pub fn new() -> Self {
         Self {}
     }
@@ -40,4 +44,3 @@ impl MCPServer {
         })
     }
 }
-
